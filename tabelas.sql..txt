@@ -1,0 +1,15 @@
+CREATE TABLE Clientes (
+    id_cliente INT PRIMARY KEY,
+    nome VARCHAR(100),
+    nuit VARCHAR(20),
+    contacto VARCHAR(20)
+);
+
+CREATE TABLE Emprestimos (
+    id_emprestimo INT PRIMARY KEY,
+    id_cliente INT,
+    valor_capital DECIMAL(10,2),
+    taxa_juro DECIMAL(5,2),
+    data_inicio DATE,
+    FOREIGN KEY (id_cliente) REFERENCES Clientes(id_cliente)
+);
